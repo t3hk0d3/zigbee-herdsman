@@ -7,7 +7,9 @@ import {Adapter, type TsType} from "../../src/adapter";
 import {findAllDevices} from "../../src/adapter/adapterDiscovery";
 import {DeconzAdapter} from "../../src/adapter/deconz/adapter/deconzAdapter";
 import {EmberAdapter} from "../../src/adapter/ember/adapter/emberAdapter";
+import {ExternalAdapter} from "../../src/adapter/external/adapter/externalAdapter";
 import {EZSPAdapter} from "../../src/adapter/ezsp/adapter/ezspAdapter";
+import type {ExternalAdapterFactory} from "../../src/adapter/tstype";
 import {parseTcpPath} from "../../src/adapter/utils";
 import {ZStackAdapter} from "../../src/adapter/z-stack/adapter/zStackAdapter";
 import {ZBOSSAdapter} from "../../src/adapter/zboss/adapter/zbossAdapter";
@@ -30,6 +32,7 @@ import {
     ZWA_2_CONFLICT,
 } from "../mockAdapters";
 import {flushPromises} from "../testUtils";
+import {createDefinition, fixtureFactory} from "./externalAdapterFixture";
 
 const mockPlatform = vi.fn(() => "linux");
 
@@ -315,6 +318,103 @@ describe("Adapter", () => {
 
         await expect(p).resolves.toStrictEqual([]);
         expect(mockBonjourDestroy).toHaveBeenCalledTimes(0); // error before created
+    });
+
+    describe("adapter option is a factory", () => {
+        const networkOptions = {panID: 0x1a62, channelList: [11]};
+        const backupPath = "test.db.backup";
+        const adapterOptions = {disableLED: false};
+        const resolvesTo = (value: unknown): ExternalAdapterFactory => (() => Promise.resolve(value)) as ExternalAdapterFactory;
+
+        beforeEach(() => {
+            mockList.mockClear();
+            mockAutoDetect.mockClear();
+            mockBonjour.mockClear();
+        });
+
+        it("calls the factory once with an emit function and the four create arguments, unchanged", async () => {
+            const factory = vi.fn(fixtureFactory);
+            const transportOptions = {path: "/dev/ttyUSB0", adapter: factory};
+
+            await Adapter.create(networkOptions, transportOptions, backupPath, adapterOptions);
+
+            expect(factory).toHaveBeenCalledOnce();
+
+            const args = factory.mock.calls[0]!;
+
+            expect(args[0]).toBeTypeOf("function");
+            expect(args[1]).toBe(networkOptions);
+            expect(args[2]).toBe(transportOptions);
+            expect(args[3]).toBe(backupPath);
+            expect(args[4]).toBe(adapterOptions);
+        });
+
+        it("returns an ExternalAdapter, which is an instance of Adapter", async () => {
+            const adapter = await Adapter.create(networkOptions, {path: "/dev/ttyUSB0", adapter: fixtureFactory}, backupPath, adapterOptions);
+
+            expect(adapter).toBeInstanceOf(ExternalAdapter);
+            expect(adapter).toBeInstanceOf(Adapter);
+        });
+
+        it("does not run discovery", async () => {
+            await Adapter.create(networkOptions, {path: "/dev/ttyUSB0", adapter: fixtureFactory}, backupPath, adapterOptions);
+            await Adapter.create(networkOptions, {path: "mdns://my_adapter", adapter: fixtureFactory}, backupPath, adapterOptions);
+
+            expect(mockAutoDetect).not.toHaveBeenCalled();
+            expect(mockList).not.toHaveBeenCalled();
+            expect(mockBonjour).not.toHaveBeenCalled();
+        });
+
+        it("leaves transportOptions unmodified", async () => {
+            const transportOptions = {path: "mdns://my_adapter", baudRate: 57600, rtscts: true, adapter: fixtureFactory};
+
+            await Adapter.create(networkOptions, transportOptions, backupPath, adapterOptions);
+
+            expect(transportOptions).toStrictEqual({path: "mdns://my_adapter", baudRate: 57600, rtscts: true, adapter: fixtureFactory});
+        });
+
+        it("rejects with the error the factory threw synchronously, not wrapped", async () => {
+            const error = new RangeError("boom");
+            const adapter: ExternalAdapterFactory = () => {
+                throw error;
+            };
+
+            await expect(Adapter.create(networkOptions, {path: "/dev/ttyUSB0", adapter}, backupPath, adapterOptions)).rejects.toBe(error);
+        });
+
+        it("rejects with the error of a rejected promise, not wrapped", async () => {
+            const error = new RangeError("later");
+
+            await expect(
+                Adapter.create(networkOptions, {path: "/dev/ttyUSB0", adapter: () => Promise.reject(error)}, backupPath, adapterOptions),
+            ).rejects.toBe(error);
+        });
+
+        it.each([
+            ["undefined", undefined],
+            ["null", null],
+            ["a number", 1],
+            ["a string", "adapter"],
+        ])("throws when the factory resolves to %s", async (_title, value) => {
+            await expect(
+                Adapter.create(networkOptions, {path: "/dev/ttyUSB0", adapter: resolvesTo(value)}, backupPath, adapterOptions),
+            ).rejects.toThrow(/must resolve to an adapter definition/);
+        });
+
+        it("throws one error naming every missing method, and none that are present", async () => {
+            const {definition} = createDefinition();
+            const incomplete: Record<string, unknown> = {...definition, stop: "nope"};
+            delete incomplete.backup;
+
+            const error = await Adapter.create(
+                networkOptions,
+                {path: "/dev/ttyUSB0", adapter: resolvesTo(incomplete)},
+                backupPath,
+                adapterOptions,
+            ).catch((e: Error) => e);
+
+            expect((error as Error).message.split(": ").at(-1)!.split(", ")).toStrictEqual(["stop", "backup"]);
+        });
     });
 
     describe("mDNS discovery", () => {

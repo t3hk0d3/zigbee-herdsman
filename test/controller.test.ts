@@ -1,7 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import equals from "fast-deep-equal/es6";
-import {afterAll, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
+import type {MockInstance} from "vitest";
+import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
+import {Adapter} from "../src/adapter";
+import {ExternalAdapter} from "../src/adapter/external/adapter/externalAdapter";
+import type {ExternalAdapterDefinition, ExternalAdapterFactory} from "../src/adapter/tstype";
 import {ZStackAdapter} from "../src/adapter/z-stack/adapter/zStackAdapter";
 import {Controller} from "../src/controller";
 import type * as Events from "../src/controller/events";
@@ -621,6 +625,42 @@ describe("Controller", () => {
             {disableLED: false},
         );
     }, 10000); // randomly times out for some reason
+
+    describe("transport options carry an adapter factory", () => {
+        // The mocked Z-Stack adapter object stands in for the definition: it has every operation and calls the shared mocks.
+        const factory = vi.fn<ExternalAdapterFactory>((_emit, ...args) =>
+            Promise.resolve(new ZStackAdapter(...(args as ConstructorParameters<typeof ZStackAdapter>)) as unknown as ExternalAdapterDefinition),
+        );
+        let factoryController: Controller;
+        let createSpy: MockInstance<typeof Adapter.create>;
+
+        beforeEach(() => {
+            factory.mockClear();
+            vi.mocked(ZStackAdapter).mockClear();
+            mockAdapterStart.mockClear();
+            createSpy = vi.spyOn(Adapter, "create");
+            factoryController = new Controller({...options, transport: {path: "/dev/ttyUSB0", adapter: factory}});
+        });
+
+        afterEach(async () => {
+            createSpy.mockRestore();
+            await factoryController.stop();
+        });
+
+        it("hands the same function to Adapter.create", async () => {
+            await factoryController.start();
+
+            expect(createSpy.mock.calls[0]![1].adapter).toBe(factory);
+            expect(factory).toHaveBeenCalledOnce();
+        });
+
+        it("starts the definition through the wrapper", async () => {
+            await factoryController.start();
+
+            expect(factoryController.adapter).toBeInstanceOf(ExternalAdapter);
+            expect(mockAdapterStart).toHaveBeenCalledOnce();
+        });
+    });
 
     it("Call controller constructor error on invalid channel", () => {
         options.network.channelList = [10];

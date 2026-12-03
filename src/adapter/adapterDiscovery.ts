@@ -5,8 +5,7 @@ import {Bonjour} from "bonjour-service";
 import type {Service} from "bonjour-service/dist/lib/service";
 import {wait} from "../utils";
 import {logger} from "../utils/logger";
-import type {TsType} from ".";
-import type {Adapter, DiscoverableUsbAdapter, UsbAdapterFingerprint} from "./tstype";
+import type {Adapter, DiscoverableUsbAdapter, DiscoveredTransportOptions, UsbAdapterFingerprint} from "./tstype";
 
 const NS = "zh:adapter:discovery";
 
@@ -537,7 +536,7 @@ export function findUsbAdapterBestMatch(
     return bestMatch;
 }
 
-export async function findUsbAdapter(adapter?: Adapter, path?: string): Promise<TsType.TransportOptions | undefined> {
+export async function findUsbAdapter(adapter?: Adapter, path?: string): Promise<DiscoveredTransportOptions | undefined> {
     const isWindows = platform() === "win32";
     // refine to DiscoverableUSBAdapter
     adapter = adapter && adapter === "ezsp" ? "ember" : adapter;
@@ -586,7 +585,7 @@ function getMdnsRadioAdapter(radio: string): Adapter {
     }
 }
 
-export async function findMdnsAdapter(path: string): Promise<TsType.TransportOptions> {
+export async function findMdnsAdapter(path: string): Promise<DiscoveredTransportOptions> {
     const mdnsDevice = path.substring(7);
 
     if (mdnsDevice.length === 0) {
@@ -629,7 +628,7 @@ export async function findMdnsAdapter(path: string): Promise<TsType.TransportOpt
     });
 }
 
-export function findTcpAdapter(path: string, adapter?: Adapter): TsType.TransportOptions {
+export function findTcpAdapter(path: string, adapter?: Adapter): DiscoveredTransportOptions {
     try {
         const url = new URL(path);
         assert(url.port !== "");
@@ -659,7 +658,7 @@ export function findTcpAdapter(path: string, adapter?: Adapter): TsType.Transpor
  * @returns adapter An adapter type supported by Z2M. While result is TS-typed, this should be validated against actual values before use.
  * @returns path Path to adapter.
  */
-export async function discoverAdapter(adapter?: Adapter, path?: string): Promise<TsType.TransportOptions> {
+export async function discoverAdapter(adapter?: Adapter, path?: string): Promise<DiscoveredTransportOptions> {
     if (path) {
         if (path.startsWith("mdns://")) {
             return await findMdnsAdapter(path);
@@ -670,7 +669,7 @@ export async function discoverAdapter(adapter?: Adapter, path?: string): Promise
         }
 
         if (adapter) {
-            const result: TsType.TransportOptions = {adapter, path};
+            const result: DiscoveredTransportOptions = {adapter, path};
             try {
                 const matched = await matchUsbAdapter(adapter, path);
 
@@ -703,7 +702,7 @@ export async function discoverAdapter(adapter?: Adapter, path?: string): Promise
     }
 }
 
-type AllDevices = (TsType.TransportOptions & {name: string; path: string})[];
+type AllDevices = (DiscoveredTransportOptions & {name: string; path: string})[];
 
 /**
  * @returns List of all serial and mDNS devices found, with matching `adapter` if available

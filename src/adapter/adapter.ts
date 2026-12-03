@@ -67,6 +67,13 @@ export abstract class Adapter extends events.EventEmitter<AdapterEventMap> {
         backupPath: string,
         adapterOptions: TsType.AdapterOptions,
     ): Promise<Adapter> {
+        if (typeof transportOptions.adapter === "function") {
+            // Discovery is skipped for an external adapter: its options reach the factory as configured.
+            const {ExternalAdapter} = await import("./external/adapter/externalAdapter.js");
+
+            return await ExternalAdapter.fromFactory(transportOptions.adapter, networkOptions, transportOptions, backupPath, adapterOptions);
+        }
+
         const discovered = await discoverAdapter(transportOptions.adapter, transportOptions.path);
         transportOptions.adapter = discovered.adapter;
         transportOptions.path = discovered.path;
