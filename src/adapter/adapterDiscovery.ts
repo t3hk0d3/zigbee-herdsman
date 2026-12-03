@@ -7,6 +7,7 @@ import {wait} from "../utils";
 import {logger} from "../utils/logger";
 import type {TsType} from ".";
 import type {Adapter, DiscoverableUsbAdapter, UsbAdapterFingerprint} from "./tstype";
+import {isWebSocketPath} from "./ziggurat/driver/websocket";
 
 const NS = "zh:adapter:discovery";
 
@@ -469,7 +470,7 @@ function matchUsbFingerprint(
 
 export async function matchUsbAdapter(adapter: Adapter, path: string): Promise<UsbAdapterFingerprint | false> {
     // no point in matching this
-    if (adapter === "zoh") {
+    if (adapter === "zoh" || adapter === "ziggurat") {
         return false;
     }
 
@@ -641,6 +642,7 @@ export function findTcpAdapter(path: string, adapter?: Adapter): TsType.Transpor
  * Discover adapter using mDNS, TCP or USB.
  *
  * @param adapter The adapter type.
+ *   - WebSocket (`ws://`, `wss://`): Optional, defaults to `ziggurat`, nothing to discover.
  *   - mDNS: Unused.
  *   - TCP: Required, cannot discover at this time.
  *   - USB: Optional, limits the discovery to the specified adapter type.
@@ -653,6 +655,11 @@ export function findTcpAdapter(path: string, adapter?: Adapter): TsType.Transpor
  */
 export async function discoverAdapter(adapter?: Adapter, path?: string): Promise<TsType.TransportOptions> {
     if (path) {
+        if (isWebSocketPath(path)) {
+            // nothing to discover, a WebSocket URL is the whole configuration
+            return {adapter: adapter ?? "ziggurat", path};
+        }
+
         if (path.startsWith("mdns://")) {
             return await findMdnsAdapter(path);
         }

@@ -1,0 +1,1283 @@
+{
+    "protocolVersion": 2,
+    "vectors": [
+        {
+            "fields": {
+                "request": {
+                    "command": 0,
+                    "hard": true
+                },
+                "requestId": 1
+            },
+            "hex": "00040001",
+            "kind": "request",
+            "name": "request/Reset"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 1
+                },
+                "requestId": 2
+            },
+            "hex": "010800",
+            "kind": "request",
+            "name": "request/GetFirmwareInfo"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 2
+                },
+                "requestId": 3
+            },
+            "hex": "020c00",
+            "kind": "request",
+            "name": "request/GetHwAddress"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 3
+                },
+                "requestId": 4
+            },
+            "hex": "031000",
+            "kind": "request",
+            "name": "request/Shutdown"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 16,
+                    "depth": 5,
+                    "role": 1,
+                    "sourceRouting": true,
+                    "state": {
+                        "apsFrameCounter": 168496141,
+                        "channel": 15,
+                        "extendedPanId": "0x1011121314151617",
+                        "hasTclkSeed": true,
+                        "ieeeAddress": "0x2021222324252627",
+                        "networkKey": "303132333435363738393a3b3c3d3e3f",
+                        "networkKeySeq": 2,
+                        "networkKeyTxCounter": 16909060,
+                        "nwkAddress": 4660,
+                        "nwkUpdateId": 3,
+                        "panId": 6754,
+                        "tcLinkKey": "505152535455565758595a5b5c5d5e5f",
+                        "tclkFlavor": 1,
+                        "tclkSeed": "707172737475767778797a7b7c7d7e7f",
+                        "txPower": -4
+                    }
+                },
+                "requestId": 16
+            },
+            "hex": "104000010b0f03621a171615141312111034122726252423222120303132333435363738393a3b3c3d3e3f0204030201505152535455565758595a5b5c5d5e5f01707172737475767778797a7b7c7d7e7f01fc0d0c0b0a",
+            "kind": "request",
+            "name": "request/Configure"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 17,
+                    "entries": [
+                        {
+                            "key": "0102030405060708090a0b0c0d0e0f10",
+                            "partnerIeee": "0x4142434445464748",
+                            "rxCounter": 572653571,
+                            "seq": 2,
+                            "txCounter": 286326786
+                        },
+                        {
+                            "key": "02030405060708090a0b0c0d0e0f1011",
+                            "partnerIeee": "0x4243444546474849",
+                            "rxCounter": 572653572,
+                            "seq": 3,
+                            "txCounter": 286326787
+                        }
+                    ]
+                },
+                "requestId": 17
+            },
+            "hex": "11440002000102030405060708090a0b0c0d0e0f10020011110300222202484746454443424102030405060708090a0b0c0d0e0f10110300111104002222034948474645444342",
+            "kind": "request",
+            "name": "request/LoadKeyTable"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 18,
+                    "entries": [
+                        {
+                            "flags": {
+                                "deviceType": 1,
+                                "rxOnWhenIdle": true
+                            },
+                            "ieee": "0x0102030405060708",
+                            "nwk": 4097
+                        },
+                        {
+                            "flags": {
+                                "deviceType": 2,
+                                "rxOnWhenIdle": false
+                            },
+                            "ieee": "0x090a0b0c0d0e0f10",
+                            "nwk": 4098
+                        },
+                        {
+                            "flags": {
+                                "deviceType": 0,
+                                "rxOnWhenIdle": false
+                            },
+                            "ieee": "0x1112131415161718",
+                            "nwk": 4099
+                        }
+                    ]
+                },
+                "requestId": 18
+            },
+            "hex": "12480003000807060504030201011003100f0e0d0c0b0a090210041817161514131211031000",
+            "kind": "request",
+            "name": "request/LoadChildren"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 19,
+                    "entries": [
+                        {
+                            "ieee": "0x2122232425262728",
+                            "nwk": 8193
+                        },
+                        {
+                            "ieee": "0x292a2b2c2d2e2f30",
+                            "nwk": 8194
+                        }
+                    ]
+                },
+                "requestId": 19
+            },
+            "hex": "134c00020028272625242322210120302f2e2d2c2b2a290220",
+            "kind": "request",
+            "name": "request/LoadAddressCache"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 20,
+                    "entries": [
+                        {
+                            "destination": 12289,
+                            "nextHop": 12290,
+                            "pathCost": 4
+                        },
+                        {
+                            "destination": 12291,
+                            "nextHop": 12292,
+                            "pathCost": 9
+                        }
+                    ]
+                },
+                "requestId": 20
+            },
+            "hex": "145000020001300230040330043009",
+            "kind": "request",
+            "name": "request/LoadRouteTable"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 21,
+                    "entries": [
+                        {
+                            "destination": 16385,
+                            "relays": [16641, 16642, 16643]
+                        },
+                        {
+                            "destination": 16386,
+                            "relays": []
+                        }
+                    ]
+                },
+                "requestId": 21
+            },
+            "hex": "1554000200014003014102410341024000",
+            "kind": "request",
+            "name": "request/LoadSourceRoutes"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 22
+                },
+                "requestId": 22
+            },
+            "hex": "165800",
+            "kind": "request",
+            "name": "request/StartNetwork"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 32
+                },
+                "requestId": 32
+            },
+            "hex": "208000",
+            "kind": "request",
+            "name": "request/GetNetworkInfo"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 33
+                },
+                "requestId": 33
+            },
+            "hex": "218400",
+            "kind": "request",
+            "name": "request/ScanKeyTable"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 34
+                },
+                "requestId": 34
+            },
+            "hex": "228800",
+            "kind": "request",
+            "name": "request/ScanChildren"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 35
+                },
+                "requestId": 35
+            },
+            "hex": "238c00",
+            "kind": "request",
+            "name": "request/ScanAddressCache"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 36
+                },
+                "requestId": 36
+            },
+            "hex": "249000",
+            "kind": "request",
+            "name": "request/ScanRouteTable"
+        },
+        {
+            "fields": {
+                "request": {
+                    "apsSeq": 119,
+                    "asdu": "a0a1a2a3a4a5a6",
+                    "clusterId": 6,
+                    "command": 48,
+                    "destination": 23131,
+                    "destinationEui64": "0x8081828384858687",
+                    "dstEp": 11,
+                    "flags": {
+                        "apsAck": true,
+                        "apsEncryption": false,
+                        "forceApsSeq": false,
+                        "hasEui64": false,
+                        "sleepyDestination": true
+                    },
+                    "priority": -2,
+                    "profileId": 260,
+                    "radius": 30,
+                    "route": 0,
+                    "srcEp": 1
+                },
+                "requestId": 48
+            },
+            "hex": "30c0000a5b5a878685848382818004010600010b771efe000700a0a1a2a3a4a5a6",
+            "kind": "request",
+            "name": "request/SendUnicast (stack decides)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "apsSeq": 119,
+                    "asdu": "a0a1a2a3a4a5a6",
+                    "clusterId": 6,
+                    "command": 48,
+                    "destination": 23131,
+                    "destinationEui64": "0x8081828384858687",
+                    "dstEp": 11,
+                    "flags": {
+                        "apsAck": false,
+                        "apsEncryption": true,
+                        "forceApsSeq": false,
+                        "hasEui64": true,
+                        "sleepyDestination": false
+                    },
+                    "nextHop": 24577,
+                    "priority": -2,
+                    "profileId": 260,
+                    "radius": 30,
+                    "route": 1,
+                    "srcEp": 1
+                },
+                "requestId": 49
+            },
+            "hex": "30c400055b5a878685848382818004010600010b771efe0101600700a0a1a2a3a4a5a6",
+            "kind": "request",
+            "name": "request/SendUnicast (hint next hop)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "apsSeq": 119,
+                    "asdu": "a0a1a2a3a4a5a6",
+                    "clusterId": 6,
+                    "command": 48,
+                    "destination": 23131,
+                    "destinationEui64": "0x8081828384858687",
+                    "dstEp": 11,
+                    "flags": {
+                        "apsAck": true,
+                        "apsEncryption": true,
+                        "forceApsSeq": false,
+                        "hasEui64": true,
+                        "sleepyDestination": true
+                    },
+                    "nextHop": 24578,
+                    "priority": -2,
+                    "profileId": 260,
+                    "radius": 30,
+                    "route": 2,
+                    "srcEp": 1
+                },
+                "requestId": 50
+            },
+            "hex": "30c8000f5b5a878685848382818004010600010b771efe0202600700a0a1a2a3a4a5a6",
+            "kind": "request",
+            "name": "request/SendUnicast (force next hop)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "apsSeq": 119,
+                    "asdu": "a0a1a2a3a4a5a6",
+                    "clusterId": 6,
+                    "command": 48,
+                    "destination": 23131,
+                    "destinationEui64": "0x8081828384858687",
+                    "dstEp": 11,
+                    "flags": {
+                        "apsAck": true,
+                        "apsEncryption": false,
+                        "forceApsSeq": false,
+                        "hasEui64": true,
+                        "sleepyDestination": false
+                    },
+                    "priority": -2,
+                    "profileId": 260,
+                    "radius": 30,
+                    "relays": [24833, 24834],
+                    "route": 3,
+                    "srcEp": 1
+                },
+                "requestId": 51
+            },
+            "hex": "30cc00035b5a878685848382818004010600010b771efe0302016102610700a0a1a2a3a4a5a6",
+            "kind": "request",
+            "name": "request/SendUnicast (hint source route)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "apsSeq": 119,
+                    "asdu": "a0a1a2a3a4a5a6",
+                    "clusterId": 6,
+                    "command": 48,
+                    "destination": 23131,
+                    "destinationEui64": "0x8081828384858687",
+                    "dstEp": 11,
+                    "flags": {
+                        "apsAck": true,
+                        "apsEncryption": false,
+                        "forceApsSeq": true,
+                        "hasEui64": true,
+                        "sleepyDestination": false
+                    },
+                    "priority": -2,
+                    "profileId": 260,
+                    "radius": 30,
+                    "relays": [25089, 25090, 25091],
+                    "route": 4,
+                    "srcEp": 1
+                },
+                "requestId": 52
+            },
+            "hex": "30d000135b5a878685848382818004010600010b771efe04030162026203620700a0a1a2a3a4a5a6",
+            "kind": "request",
+            "name": "request/SendUnicast (force source route, force_aps_seq)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "asdu": "b0b1b2b3b4",
+                    "clusterId": 25,
+                    "command": 49,
+                    "destination": 65533,
+                    "dstEp": 12,
+                    "priority": 3,
+                    "profileId": 260,
+                    "radius": 29,
+                    "srcEp": 2
+                },
+                "requestId": 53
+            },
+            "hex": "31d40000fdff04011900020c001d030500b0b1b2b3b4",
+            "kind": "request",
+            "name": "request/SendBroadcast"
+        },
+        {
+            "fields": {
+                "request": {
+                    "asdu": "c0c1c2c3c4c5",
+                    "clusterId": 8,
+                    "command": 50,
+                    "groupId": 7982,
+                    "priority": -1,
+                    "profileId": 260,
+                    "radius": 28,
+                    "srcEp": 3
+                },
+                "requestId": 54
+            },
+            "hex": "32d800002e1f0401080003001cff0600c0c1c2c3c4c5",
+            "kind": "request",
+            "name": "request/SendGroupcast"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 51,
+                    "requestId": 10940
+                },
+                "requestId": 55
+            },
+            "hex": "33dc00bc2a",
+            "kind": "request",
+            "name": "request/CancelRequest"
+        },
+        {
+            "fields": {
+                "request": {
+                    "acceptDirectJoins": true,
+                    "command": 52,
+                    "duration": 180
+                },
+                "requestId": 56
+            },
+            "hex": "34e000b40001",
+            "kind": "request",
+            "name": "request/PermitJoins"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channel": 20,
+                    "command": 53
+                },
+                "requestId": 57
+            },
+            "hex": "35e40014",
+            "kind": "request",
+            "name": "request/SetChannel"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 54,
+                    "nwkUpdateId": 7
+                },
+                "requestId": 58
+            },
+            "hex": "36e80007",
+            "kind": "request",
+            "name": "request/SetNwkUpdateId"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 55,
+                    "ieee": "0x9091929394959697",
+                    "key": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedf"
+                },
+                "requestId": 59
+            },
+            "hex": "37ec009796959493929190d0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+            "kind": "request",
+            "name": "request/SetProvisionalKey"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 56,
+                    "name": "max_children",
+                    "value": "81985529216486895"
+                },
+                "requestId": 60
+            },
+            "hex": "38f0000c6d61785f6368696c6472656eefcdab8967452301",
+            "kind": "request",
+            "name": "request/SetTunable"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channel": 25,
+                    "command": 57,
+                    "commandId": 243,
+                    "lifetimeMs": 5000,
+                    "payload": "41424344",
+                    "srcId": 2264928820,
+                    "target": 0
+                },
+                "requestId": 61
+            },
+            "hex": "39f40000341200871988130000f30441424344",
+            "kind": "request",
+            "name": "request/SendGpdf (src id)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channel": 11,
+                    "command": 57,
+                    "commandId": 240,
+                    "endpoint": 242,
+                    "gpdIeee": "0xe0e1e2e3e4e5e6e7",
+                    "lifetimeMs": 2500,
+                    "payload": "41424344",
+                    "target": 1
+                },
+                "requestId": 62
+            },
+            "hex": "39f80001e7e6e5e4e3e2e1e0f20bc4090000f00441424344",
+            "kind": "request",
+            "name": "request/SendGpdf (ieee)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channel": 26,
+                    "command": 57,
+                    "commandId": 225,
+                    "lifetimeMs": 100,
+                    "payload": "41424344",
+                    "target": 2
+                },
+                "requestId": 63
+            },
+            "hex": "39fc00021a64000000e10441424344",
+            "kind": "request",
+            "name": "request/SendGpdf (maintenance)"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 58,
+                    "deviceId": 97,
+                    "deviceVersion": 2,
+                    "endpoint": 242,
+                    "inputClusters": [33, 6],
+                    "outputClusters": [33, 8, 768],
+                    "profileId": 41440
+                },
+                "requestId": 64
+            },
+            "hex": "3a0001f2e0a1610002022100060003210008000003",
+            "kind": "request",
+            "name": "request/AddEndpoint"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 59,
+                    "entries": [
+                        {
+                            "code": 4939,
+                            "prefix": ""
+                        },
+                        {
+                            "code": 4447,
+                            "prefix": "54ef44"
+                        },
+                        {
+                            "code": 4660,
+                            "prefix": "00124b0012345678"
+                        }
+                    ]
+                },
+                "requestId": 65
+            },
+            "hex": "3b040103004b130354ef445f110800124b00123456783412",
+            "kind": "request",
+            "name": "request/SetManufacturerCodes"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 60,
+                    "enabled": true
+                },
+                "requestId": 66
+            },
+            "hex": "3c080101",
+            "kind": "request",
+            "name": "request/SetConcentrator"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channels": [11, 15, 26],
+                    "command": 64,
+                    "durationPerChannelMs": 250
+                },
+                "requestId": 67
+            },
+            "hex": "400c0103000b0f1afa00",
+            "kind": "request",
+            "name": "request/EnergyScan"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channels": [20, 25],
+                    "command": 65,
+                    "durationPerChannelMs": 500
+                },
+                "requestId": 68
+            },
+            "hex": "41100102001419f401",
+            "kind": "request",
+            "name": "request/NetworkScan"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channel": 18,
+                    "command": 66
+                },
+                "requestId": 69
+            },
+            "hex": "42140112",
+            "kind": "request",
+            "name": "request/PacketCapture"
+        },
+        {
+            "fields": {
+                "request": {
+                    "channel": 22,
+                    "command": 67
+                },
+                "requestId": 70
+            },
+            "hex": "43180116",
+            "kind": "request",
+            "name": "request/PacketCaptureChannel"
+        },
+        {
+            "fields": {
+                "request": {
+                    "command": 1
+                },
+                "requestId": 16383
+            },
+            "hex": "01fcff",
+            "kind": "request",
+            "name": "request/GetFirmwareInfo (max request id)"
+        },
+        {
+            "fields": {
+                "command": 0,
+                "frameType": 1,
+                "requestId": 257,
+                "status": 0
+            },
+            "hex": "00050400",
+            "kind": "response",
+            "name": "response/Reset OK"
+        },
+        {
+            "fields": {
+                "body": {
+                    "protocolVersion": 2,
+                    "version": "ziggurat/0.9.1; test; 2026-12-03"
+                },
+                "command": 1,
+                "frameType": 1,
+                "requestId": 258,
+                "status": 0
+            },
+            "hex": "010904000220007a696767757261742f302e392e313b20746573743b20323032362d31322d3033",
+            "kind": "response",
+            "name": "response/GetFirmwareInfo OK"
+        },
+        {
+            "fields": {
+                "body": {
+                    "ieee": "0xa0a1a2a3a4a5a6a7"
+                },
+                "command": 2,
+                "frameType": 1,
+                "requestId": 259,
+                "status": 0
+            },
+            "hex": "020d0400a7a6a5a4a3a2a1a0",
+            "kind": "response",
+            "name": "response/GetHwAddress OK"
+        },
+        {
+            "fields": {
+                "body": {
+                    "keyCount": 291,
+                    "started": true,
+                    "state": {
+                        "apsFrameCounter": 168496141,
+                        "channel": 15,
+                        "extendedPanId": "0x1011121314151617",
+                        "hasTclkSeed": true,
+                        "ieeeAddress": "0x2021222324252627",
+                        "networkKey": "303132333435363738393a3b3c3d3e3f",
+                        "networkKeySeq": 2,
+                        "networkKeyTxCounter": 16909060,
+                        "nwkAddress": 4660,
+                        "nwkUpdateId": 3,
+                        "panId": 6754,
+                        "tcLinkKey": "505152535455565758595a5b5c5d5e5f",
+                        "tclkFlavor": 1,
+                        "tclkSeed": "707172737475767778797a7b7c7d7e7f",
+                        "txPower": -4
+                    }
+                },
+                "command": 32,
+                "frameType": 1,
+                "requestId": 260,
+                "status": 0
+            },
+            "hex": "201104000f03621a171615141312111034122726252423222120303132333435363738393a3b3c3d3e3f0204030201505152535455565758595a5b5c5d5e5f01707172737475767778797a7b7c7d7e7f01fc0d0c0b0a230101",
+            "kind": "response",
+            "name": "response/GetNetworkInfo OK"
+        },
+        {
+            "fields": {
+                "body": {
+                    "count": 515
+                },
+                "command": 34,
+                "frameType": 1,
+                "requestId": 261,
+                "status": 0
+            },
+            "hex": "221504000302",
+            "kind": "response",
+            "name": "response/ScanChildren OK"
+        },
+        {
+            "fields": {
+                "body": {
+                    "cancelled": true
+                },
+                "command": 51,
+                "frameType": 1,
+                "requestId": 262,
+                "status": 0
+            },
+            "hex": "3319040001",
+            "kind": "response",
+            "name": "response/CancelRequest OK"
+        },
+        {
+            "fields": {
+                "body": {
+                    "apsSeq": 197
+                },
+                "command": 48,
+                "frameType": 1,
+                "requestId": 263,
+                "status": 0
+            },
+            "hex": "301d0400c5",
+            "kind": "response",
+            "name": "response/SendUnicast OK"
+        },
+        {
+            "fields": {
+                "command": 22,
+                "frameType": 1,
+                "requestId": 264,
+                "status": 0
+            },
+            "hex": "16210400",
+            "kind": "response",
+            "name": "response/StartNetwork OK"
+        },
+        {
+            "fields": {
+                "command": 48,
+                "frameType": 1,
+                "requestId": 265,
+                "retryInMs": 1500,
+                "status": 32
+            },
+            "hex": "30250420dc050000",
+            "kind": "response",
+            "name": "response/SendUnicast RATE_LIMITED"
+        },
+        {
+            "fields": {
+                "command": 32,
+                "frameType": 1,
+                "requestId": 266,
+                "status": 16
+            },
+            "hex": "20290410",
+            "kind": "response",
+            "name": "response/GetNetworkInfo NOT_CONFIGURED"
+        },
+        {
+            "fields": {
+                "command": 48,
+                "frameType": 1,
+                "requestId": 267,
+                "status": 36
+            },
+            "hex": "302d0424",
+            "kind": "response",
+            "name": "response/SendUnicast NO_ROUTE"
+        },
+        {
+            "fields": {
+                "command": 16,
+                "frameType": 1,
+                "requestId": 268,
+                "status": 1
+            },
+            "hex": "10310401",
+            "kind": "response",
+            "name": "response/Configure MALFORMED_PAYLOAD"
+        },
+        {
+            "fields": {
+                "command": 22,
+                "frameType": 1,
+                "requestId": 269,
+                "status": 18
+            },
+            "hex": "16350412",
+            "kind": "response",
+            "name": "response/StartNetwork ALREADY_STARTED"
+        },
+        {
+            "fields": {
+                "body": {
+                    "key": "05060708090a0b0c0d0e0f1011121314",
+                    "partnerIeee": "0x45464748494a4b4c",
+                    "rxCounter": 572653575,
+                    "seq": 6,
+                    "txCounter": 286326790
+                },
+                "command": 33,
+                "frameType": 2,
+                "requestId": 513
+            },
+            "hex": "21060805060708090a0b0c0d0e0f10111213140600111107002222064c4b4a4948474645",
+            "kind": "event",
+            "name": "event/ScanKeyTable KeyEntry"
+        },
+        {
+            "fields": {
+                "body": {
+                    "flags": {
+                        "deviceType": 2,
+                        "rxOnWhenIdle": false
+                    },
+                    "ieee": "0x3132333435363738",
+                    "nwk": 28673
+                },
+                "command": 34,
+                "frameType": 2,
+                "requestId": 514
+            },
+            "hex": "220a083837363534333231017004",
+            "kind": "event",
+            "name": "event/ScanChildren Child"
+        },
+        {
+            "fields": {
+                "body": {
+                    "ieee": "0x4142434445464748",
+                    "nwk": 28674
+                },
+                "command": 35,
+                "frameType": 2,
+                "requestId": 515
+            },
+            "hex": "230e0848474645444342410270",
+            "kind": "event",
+            "name": "event/ScanAddressCache Address"
+        },
+        {
+            "fields": {
+                "body": {
+                    "destination": 28675,
+                    "nextHop": 28676,
+                    "pathCost": 6
+                },
+                "command": 36,
+                "frameType": 2,
+                "requestId": 516
+            },
+            "hex": "2412080370047006",
+            "kind": "event",
+            "name": "event/ScanRouteTable Route"
+        },
+        {
+            "fields": {
+                "body": {
+                    "channel": 17,
+                    "rssi": -87
+                },
+                "command": 64,
+                "frameType": 2,
+                "requestId": 517
+            },
+            "hex": "40160811a9",
+            "kind": "event",
+            "name": "event/EnergyScan EnergyResult"
+        },
+        {
+            "fields": {
+                "body": {
+                    "channel": 13,
+                    "deviceDepth": 4,
+                    "endDeviceCapacity": true,
+                    "extendedPanId": "0x5152535455565758",
+                    "lqi": 200,
+                    "panId": 15437,
+                    "permitJoining": true,
+                    "protocolVersion": 2,
+                    "routerCapacity": false,
+                    "rssi": -60,
+                    "source": 28677,
+                    "stackProfile": 2,
+                    "updateId": 9
+                },
+                "command": 65,
+                "frameType": 2,
+                "requestId": 518
+            },
+            "hex": "411a080d05704d3c58575655545352510502020409c8c4",
+            "kind": "event",
+            "name": "event/NetworkScan Beacon"
+        },
+        {
+            "fields": {
+                "body": {
+                    "channel": 24,
+                    "lqi": 133,
+                    "psdu": "616263646566676869",
+                    "rssi": -71
+                },
+                "command": 66,
+                "frameType": 2,
+                "requestId": 519
+            },
+            "hex": "421e0818b9850900616263646566676869",
+            "kind": "event",
+            "name": "event/PacketCapture CapturedPacket"
+        },
+        {
+            "fields": {
+                "body": {
+                    "configured": true,
+                    "protocolVersion": 2
+                },
+                "command": 0,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "0003000201",
+            "kind": "notification",
+            "name": "notification/Hello"
+        },
+        {
+            "fields": {
+                "body": {
+                    "message": "panic at main.rs:42"
+                },
+                "command": 1,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "010300130070616e6963206174206d61696e2e72733a3432",
+            "kind": "notification",
+            "name": "notification/LastReset"
+        },
+        {
+            "fields": {
+                "body": {
+                    "apsEncrypted": true,
+                    "clusterId": 6,
+                    "data": "1112131415161718191a",
+                    "destination": 65533,
+                    "dstEp": 5,
+                    "group": 258,
+                    "hasGroup": true,
+                    "lqi": 180,
+                    "profileId": 260,
+                    "rssi": -55,
+                    "source": 32769,
+                    "srcEp": 4
+                },
+                "command": 16,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "1003000180fdff030201040106000405b4c90a001112131415161718191a",
+            "kind": "notification",
+            "name": "notification/ReceivedAps (group)"
+        },
+        {
+            "fields": {
+                "body": {
+                    "apsEncrypted": false,
+                    "clusterId": 32772,
+                    "data": "212223",
+                    "destination": 0,
+                    "dstEp": 0,
+                    "group": 0,
+                    "hasGroup": false,
+                    "lqi": 90,
+                    "profileId": 0,
+                    "rssi": -80,
+                    "source": 32770,
+                    "srcEp": 0
+                },
+                "command": 16,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "100300028000000000000000048000005ab00300212223",
+            "kind": "notification",
+            "name": "notification/ReceivedAps (unicast)"
+        },
+        {
+            "fields": {
+                "body": {
+                    "status": 4
+                },
+                "command": 17,
+                "frameType": 3,
+                "requestId": 4660
+            },
+            "hex": "11d34804",
+            "kind": "notification",
+            "name": "notification/SendConfirm"
+        },
+        {
+            "fields": {
+                "body": {
+                    "status": 7
+                },
+                "command": 18,
+                "frameType": 3,
+                "requestId": 4661
+            },
+            "hex": "12d74807",
+            "kind": "notification",
+            "name": "notification/ApsAckConfirm"
+        },
+        {
+            "fields": {
+                "body": {
+                    "status": 0
+                },
+                "command": 19,
+                "frameType": 3,
+                "requestId": 4662
+            },
+            "hex": "13db4800",
+            "kind": "notification",
+            "name": "notification/BroadcastConfirm"
+        },
+        {
+            "fields": {
+                "body": {
+                    "data": "3132333435363738",
+                    "hasSourceIeee": true,
+                    "lqi": 120,
+                    "macSequenceNumber": 110,
+                    "rssi": -66,
+                    "sourceIeee": "0xb1b2b3b4b5b6b7b8"
+                },
+                "command": 20,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "1403006e01b8b7b6b5b4b3b2b178be08003132333435363738",
+            "kind": "notification",
+            "name": "notification/ReceivedGpdf (with ieee)"
+        },
+        {
+            "fields": {
+                "body": {
+                    "data": "3132333435363738",
+                    "hasSourceIeee": false,
+                    "lqi": 121,
+                    "macSequenceNumber": 111,
+                    "rssi": -67,
+                    "sourceIeee": "0x0000000000000000"
+                },
+                "command": 20,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "1403006f00000000000000000079bd08003132333435363738",
+            "kind": "notification",
+            "name": "notification/ReceivedGpdf (no ieee)"
+        },
+        {
+            "fields": {
+                "body": {
+                    "flags": {
+                        "deviceType": 2,
+                        "rxOnWhenIdle": false
+                    },
+                    "ieee": "0xc1c2c3c4c5c6c7c8",
+                    "nwk": 36865,
+                    "parent": 36866
+                },
+                "command": 32,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "2003000190c8c7c6c5c4c3c2c1029004",
+            "kind": "notification",
+            "name": "notification/DeviceJoined"
+        },
+        {
+            "fields": {
+                "body": {
+                    "hasIeee": true,
+                    "hasRouterIeee": false,
+                    "ieee": "0xd1d2d3d4d5d6d7d8",
+                    "nwk": 36867,
+                    "reason": 0,
+                    "rejoin": true,
+                    "router": 65535,
+                    "routerIeee": "0x0000000000000000"
+                },
+                "command": 33,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "210300039003d8d7d6d5d4d3d2d100ffff0000000000000000",
+            "kind": "notification",
+            "name": "notification/DeviceLeft (announced, rejoin)"
+        },
+        {
+            "fields": {
+                "body": {
+                    "hasIeee": false,
+                    "hasRouterIeee": true,
+                    "ieee": "0xe1e2e3e4e5e6e7e8",
+                    "nwk": 36868,
+                    "reason": 1,
+                    "rejoin": false,
+                    "router": 36869,
+                    "routerIeee": "0xf1f2f3f4f5f6f7f8"
+                },
+                "command": 33,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "210300049004e8e7e6e5e4e3e2e1010590f8f7f6f5f4f3f2f1",
+            "kind": "notification",
+            "name": "notification/DeviceLeft (router reported)"
+        },
+        {
+            "fields": {
+                "body": {
+                    "frameCounter": 169552957
+                },
+                "command": 48,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "3003003d2c1b0a",
+            "kind": "notification",
+            "name": "notification/FrameCounter"
+        },
+        {
+            "fields": {
+                "body": {
+                    "frameCounter": 187448654
+                },
+                "command": 49,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "3103004e3d2c0b",
+            "kind": "notification",
+            "name": "notification/ApsFrameCounter"
+        },
+        {
+            "fields": {
+                "body": {
+                    "ieee": "0x6162636465666768",
+                    "key": "9192939495969798999a9b9c9d9e9fa0"
+                },
+                "command": 50,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "32030068676665646362619192939495969798999a9b9c9d9e9fa0",
+            "kind": "notification",
+            "name": "notification/LinkKey"
+        },
+        {
+            "fields": {
+                "body": {
+                    "frameCounter": 205344351,
+                    "keyId": 2,
+                    "source": 40961,
+                    "sourceIeee": "0x7172737475767778"
+                },
+                "command": 51,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "33030001a078777675747372715f4e3d0c02",
+            "kind": "notification",
+            "name": "notification/ApsDecryptFailure"
+        },
+        {
+            "fields": {
+                "body": {
+                    "destination": 40962,
+                    "relays": [41217, 41218]
+                },
+                "command": 52,
+                "frameType": 3,
+                "requestId": 0
+            },
+            "hex": "34030002a00201a102a1",
+            "kind": "notification",
+            "name": "notification/RouteRecord"
+        }
+    ],
+    "zigguratCommit": "a0dc5069ee31e7a1a817053457ff9f47e4fe7e34"
+}

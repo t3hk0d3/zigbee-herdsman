@@ -4,7 +4,7 @@ import type {BrowserConfig, Service} from "bonjour-service";
 import type {MockInstance} from "vitest";
 import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
 import {Adapter, type TsType} from "../../src/adapter";
-import {findAllDevices} from "../../src/adapter/adapterDiscovery";
+import {discoverAdapter, findAllDevices} from "../../src/adapter/adapterDiscovery";
 import {DeconzAdapter} from "../../src/adapter/deconz/adapter/deconzAdapter";
 import {EmberAdapter} from "../../src/adapter/ember/adapter/emberAdapter";
 import {EZSPAdapter} from "../../src/adapter/ezsp/adapter/ezspAdapter";
@@ -12,6 +12,7 @@ import {parseTcpPath} from "../../src/adapter/utils";
 import {ZStackAdapter} from "../../src/adapter/z-stack/adapter/zStackAdapter";
 import {ZBOSSAdapter} from "../../src/adapter/zboss/adapter/zbossAdapter";
 import {ZiGateAdapter} from "../../src/adapter/zigate/adapter/zigateAdapter";
+import {ZigguratAdapter} from "../../src/adapter/ziggurat/adapter/zigguratAdapter";
 import {ZoHAdapter} from "../../src/adapter/zoh/adapter/zohAdapter";
 import {
     DECONZ_CONBEE_II,
@@ -121,6 +122,7 @@ describe("Adapter", () => {
         ["zboss", ZBOSSAdapter],
         ["zigate", ZiGateAdapter],
         ["zoh", ZoHAdapter],
+        ["ziggurat", ZigguratAdapter],
     ])("Calls adapter contructor for %s", async (name, cls) => {
         const adapter = await Adapter.create(
             {
@@ -553,6 +555,37 @@ describe("Adapter", () => {
                     {disableLED: false},
                 ),
             ).rejects.toThrow("Invalid TCP path, expected format: tcp://<host>:<port>");
+        });
+    });
+
+    describe("WebSocket discovery", () => {
+        const networkOptions = {panID: 0x1a62, channelList: [11]};
+
+        beforeEach(() => {
+            mockList.mockClear();
+        });
+
+        it.each(["ws://host:8080", "wss://host:8443/ziggurat"])("returns a ZigguratAdapter for %s with adapter ziggurat", async (path) => {
+            const adapter = await Adapter.create(networkOptions, {adapter: "ziggurat", path}, "test.db.backup", {disableLED: false});
+
+            expect(adapter).toBeInstanceOf(ZigguratAdapter);
+            expect(adapter.transport.options).toStrictEqual({adapter: "ziggurat", path});
+            expect(mockList).not.toHaveBeenCalled();
+        });
+
+        it("returns adapter ziggurat for a ws:// path without adapter", async () => {
+            await expect(discoverAdapter(undefined, "ws://host:8080")).resolves.toStrictEqual({adapter: "ziggurat", path: "ws://host:8080"});
+            expect(mockList).not.toHaveBeenCalled();
+        });
+
+        it("keeps a different given adapter and path unchanged without discovery", async () => {
+            await expect(discoverAdapter("zstack", "ws://host:8080")).resolves.toStrictEqual({adapter: "zstack", path: "ws://host:8080"});
+            expect(mockList).not.toHaveBeenCalled();
+        });
+
+        it("returns a non-WebSocket path unchanged without USB matching for adapter ziggurat", async () => {
+            await expect(discoverAdapter("ziggurat", "/dev/ttyUSB0")).resolves.toStrictEqual({adapter: "ziggurat", path: "/dev/ttyUSB0"});
+            expect(mockList).not.toHaveBeenCalled();
         });
     });
 
@@ -1093,7 +1126,7 @@ describe("Adapter", () => {
                         "test.db.backup",
                         {disableLED: false},
                     ),
-                ).rejects.toThrow(`Adapter 'invalid' does not exists, possible options: zstack, ember, deconz, zigate, zboss, zoh, ezsp`);
+                ).rejects.toThrow(`Adapter 'invalid' does not exists, possible options: zstack, ember, deconz, zigate, zboss, zoh, ziggurat, ezsp`);
             });
         });
 
